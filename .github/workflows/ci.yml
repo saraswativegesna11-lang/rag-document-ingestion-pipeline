@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -v
+      - name: Retrieval quality gate
+        run: |
+          PYTHONPATH=src python -m ragpipe.pipeline ingest --docs data/docs --index /tmp/index
+          PYTHONPATH=src python -m ragpipe.pipeline eval --index /tmp/index | tee eval.json
+          python -c "import json;m=json.load(open('eval.json'));assert m['hit_rate@3']>=0.8, m"

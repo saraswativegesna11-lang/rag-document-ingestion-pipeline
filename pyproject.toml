@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragpipe"
+version = "0.1.0"
+description = "Document ingestion pipeline for RAG: heading-aware chunking, embeddings, incremental vector index, retrieval evaluation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+st = ["sentence-transformers>=3"]
+databricks = ["mlflow>=2.14", "databricks-vectorsearch>=0.40"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["databricks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

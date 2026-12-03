@@ -1,0 +1,10 @@
+{"question": "What is the daily meal allowance for international travel?", "expected_source": "travel_expense_policy.md"}
+{"question": "When do expense reports have to be submitted?", "expected_source": "travel_expense_policy.md"}
+{"question": "Who approves business class flights?", "expected_source": "travel_expense_policy.md"}
+{"question": "How long is raw landing data retained?", "expected_source": "data_access_standard.md"}
+{"question": "Is access granted to individual users or groups?", "expected_source": "data_access_standard.md"}
+{"question": "Which columns must be masked in non-production?", "expected_source": "data_access_standard.md"}
+{"question": "How often must a Severity 1 incident be updated?", "expected_source": "incident_runbook.md"}
+{"question": "How should a failed batch be re-run?", "expected_source": "incident_runbook.md"}
+{"question": "When is the post-incident review written?", "expected_source": "incident_runbook.md"}
+{"question": "What happens to unused access?", "expected_source": "data_access_standard.md"}
